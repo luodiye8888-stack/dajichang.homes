@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地区代理可用性检测与链路诊断 - 大机场</title>
+  <meta name="description" content="大机场地区代理可用性检测工具，帮助用户快速判断当前所在网络是否适合开启代理，精准区分网络管理员主动禁止代理连接与中国防火长城跨境连接限制。">
+  <link rel="canonical" href="https://dajichang.homes/xianlu-zhenduan.html">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">
+        <span class="brand-flap" aria-hidden="true">大</span>
+        <span>大机场</span>
+      </a>
+      <button id="menuToggle" class="menu-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      <nav aria-label="主导航">
+        <ul id="navLinks" class="nav-links">
+          <li><a href="index.html">返回首页</a></li>
+          <li><a href="index.html#live-board">实时航线</a></li>
+          <li><a href="index.html#clients">客户端</a></li>
+          <li><a href="index.html#pricing">套餐大屏</a></li>
+          <li><a class="nav-news" href="hangxian-kuaixun.html">推荐资讯</a></li>
+        </ul>
+      </nav>
+      <a class="nav-cta" href="https://cola.flyvaff.com/#/register/?code=ZUwI0gXX" rel="nofollow" target="_blank">立即注册</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html">首页</a>
+          <span>/</span>
+          <span>地区代理可用性检测</span>
+        </div>
+        <h1>地区代理可用性检测与链路诊断板</h1>
+        <p>在开启或选购跨境加速服务前，通过下方机械翻页诊断仪选择您的网络场景与异常表现，系统将为您清晰区分「网络管理员主动禁止代理连接」与「受到中国防火长城跨境连接限制」，并给出对应排障建议。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="diag-layout">
+          <div id="diagEngine" class="flap-card diag-panel">
+            <div class="diag-group">
+              <span class="diag-label">第一步：选择您当前所处的接入网络环境</span>
+              <div class="diag-options">
+                <button class="diag-opt selected" type="button" data-group="env" data-val="home">家庭宽带 / 个人蜂窝流量</button>
+                <button class="diag-opt" type="button" data-group="env" data-val="corp">企业内网 / 办公局域网</button>
+                <button class="diag-opt" type="button" data-group="env" data-val="campus">高校校园网 / 认证网关</button>
+                <button class="diag-opt" type="button" data-group="env" data-val="hotel">酒店商旅无线 / 公共热点</button>
+              </div>
+            </div>
+
+            <div class="diag-group">
+              <span class="diag-label">第二步：选择您遇到的主要访问现象</span>
+              <div class="diag-options">
+                <button class="diag-opt selected" type="button" data-group="symptom" data-val="gfw_block">海外网站超时或域名解析异常</button>
+                <button class="diag-opt" type="button" data-group="symptom" data-val="gfw_slow">晚高峰跨境丢包、视频严重缓冲</button>
+                <button class="diag-opt" type="button" data-group="symptom" data-val="lan_reject">开启代理即被弹窗警告或直接断网</button>
+                <button class="diag-opt" type="button" data-group="symptom" data-val="port_drop">仅特定办公页面可通，非常规端口全封</button>
+              </div>
+            </div>
+
+            <div class="diag-group">
+              <span class="diag-label">第三步：选择当前物理所在区域</span>
+              <div class="diag-options">
+                <button class="diag-opt selected" type="button" data-group="region" data-val="cn_mainland">中国大陆地区</button>
+                <button class="diag-opt" type="button" data-group="region" data-val="overseas">港澳台及海外地区</button>
+              </div>
+            </div>
+
+            <button id="runDiagBtn" class="btn btn-primary" type="button" style="width: 100%;">刷新机械翻页诊断结果</button>
+          </div>
+
+          <div class="diag-result-board" aria-live="polite">
+            <div class="board-topbar" style="margin-bottom: 12px; padding-bottom: 12px;">
+              <span class="board-heading">链路限制类型翻页指示器</span>
+              <span class="board-clock">实时研判</span>
+            </div>
+
+            <div class="diag-status-strip">
+              <div class="flap-cell">
+                <span id="diagTypeFlap" class="flap-tile amber">等待检测</span>
+              </div>
+              <div class="flap-cell">
+                <span id="diagSuitFlap" class="flap-tile green">等待评估</span>
+              </div>
+              <div class="flap-cell">
+                <span id="diagProtoFlap" class="flap-tile">推荐方案</span>
+              </div>
+            </div>
+
+            <div id="diagExplain" class="diag-explain"></div>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="https://cola.flyvaff.com/#/register/?code=ZUwI0gXX" rel="nofollow" target="_blank">注册大机场专线体验</a>
+              <a class="btn btn-secondary" href="index.html">返回大机场首页</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 两类网络限制核心对照表 -->
+        <div class="diag-compare-grid">
+          <article class="flap-card adv-card">
+            <span class="adv-tag" style="color: var(--alert); border-color: rgba(217,91,91,0.4); background: var(--alert-dim);">限制类型一 · 本地局域网策略</span>
+            <h3>网络管理员主动禁止代理连接</h3>
+            <p>常见于企业办公局域网、金融与研发内网、高校校园网认证网关及部分商旅酒店路由器。其本质是由本地网关设备或上网行为管理系统对终端发起主动审计与策略拦截。</p>
+            <p><strong>典型识别特征：</strong>同一台手机在公司无线网下无法握手甚至触发安全提示，但一旦关闭无线切换为个人移动数据，立刻恢复满速连通；或者网关只放行常规网页端口，屏蔽一切长连接隧道。</p>
+            <p><strong>处置原则：</strong>请严格遵守所在机构的信息安全规范，切勿私自绕过单位内网安全设备；个人合法使用建议切换至自有家庭宽带或移动蜂窝网络。</p>
+          </article>
+
+          <article class="flap-card adv-card">
+            <span class="adv-tag">限制类型二 · 跨境国际出口限制</span>
+            <h3>受到中国防火长城跨境连接限制</h3>
+            <p>常见于中国大陆家庭宽带与个人移动网络直连海外服务时。其本质是公网跨境出口存在域名解析污染、跨境链路连接重置以及晚高峰普通民用国际带宽严重拥堵限速。</p>
+            <p><strong>典型识别特征：</strong>访问国内站点与本地测速均完全正常，仅访问海外科研、影音、设计或智能对话平台时出现无限加载、连接被重置或晚高峰丢包率飙升。</p>
+            <p><strong>处置原则：</strong>此类环境最适合接入具备国内精品入口与双层加密跨境专线的大机场服务，避开拥堵的普通公网国际出口，实现稳定低延迟直达。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">© 大机场 · 全球精密跨境网络加速平台</div>
+      <ul class="footer-links">
+        <li><a href="sitemap.html">网站地图</a></li>
+        <li><a href="about.html">关于我们</a></li>
+        <li><a href="terms.html">服务条款</a></li>
+        <li><a href="privacy.html">隐私政策</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="assets/board.js"></script>
+</body>
+</html>
